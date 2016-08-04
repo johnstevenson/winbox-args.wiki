@@ -21,7 +21,7 @@ _cmd_ performs its transformations in the following order:
 
 * Percent variable `%` expansion is done on the complete _command_. If the environment variable `var` is defined then `%var%` will be replaced by its value.
 * The command may be split into multiple commands if special characters are found.
-* Exclamation-mark variable `!` expansion is done on each command, but only if _DelayedExpansion_ is enabled there is at least one exclamation-mark. If `var` is defined then `!var!` will be replaced by its value. The parser does this in two steps, the second one ignoring any double-quotes around `^` `!`.
+* Exclamation-mark variable `!` expansion is done on each command, but only if _DelayedExpansion_ is enabled and there is at least one exclamation-mark. If `var` is defined then `!var!` will be replaced by its value. The parser does this in two steps, the second one ignoring any double-quotes around `^` `!`.
 
 ## Execution
 The module to execute is identified from the start of each transformed command, delimited by whitespace outside a _quoted-string_.
