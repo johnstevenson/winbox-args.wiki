@@ -26,7 +26,7 @@ _cmd_ performs its transformations in the following order:
 ## Execution
 The module to execute is identified from the start of each transformed command, delimited by whitespace outside a _quoted-string_.
 
-If it is not known internally, _cmd_ checks that it is a valid file, searching the current directory and `PATH` locations if required (using file extensions from the `PATHEXT` if one was not provided).
+If it is not known internally, _cmd_ checks that it is a valid file, searching the current directory and `PATH` locations if required.
 
 _cmd_ handles batch files internally, but uses [CreateProcess][create] for executables, passing the module filename as `lpApplicationName`, and the command as `lpCommandLine`.
 
@@ -58,7 +58,7 @@ SET "key=some thing"
 prog paramA "C:\ProgramData" > output.txt
 ```
 
-_DelayedExpansion_ is not enabled (_cmd_ was not called with the `V:on` option) so the Tranformation phase is complete.
+_DelayedExpansion_ is not enabled (_cmd_ was not called with the `V:on` option) so the Transformation phase is complete.
 
 #### Execution
 The first module to execute is identified as `SET` and this is invoked internally. The next module is identified as `prog` which is not known to _cmd_ so it searches the current directory and `PATH` locations for the first file named `prog.*`, appending file extensions from `PATHEXT`.
