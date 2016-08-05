@@ -34,7 +34,7 @@ function escapeWin($arg)
 
 
 ## Incorporating cmd.exe
-From [How cmd.exe parses a command](https://github.com/johnstevenson/winbox-args/wiki/How-cmd.exe-parses-a-command) we know that meta characters have a special meaning. How we can deal with them is split into the following sections:
+From [How cmd.exe parses a command](https://github.com/johnstevenson/winbox-args/wiki/How-cmd.exe-parses-a-command) we know that meta characters have a special meaning. How we deal with these is split into the following sections:
 
 * [Double-quotes](#double-quotes)
 * [Variable expansion](#variable-expansion)
@@ -43,13 +43,13 @@ From [How cmd.exe parses a command](https://github.com/johnstevenson/winbox-args
 #### Double-quotes
 From the point of view of _cmd_, all double-quotes either start or end a _quoted-string_, regardless of whether they are backslash-escaped. This could have unexpected consequences if there is an odd number of double quotes, or in other situations.
 
-The argument `meal="fish & chips"` would be escaped:
+The argument `colors="red & blue"` would be escaped:
 
 ```
-"meal=\"fish & chips\""
+"colors=\"red & blue\""
 ```
 
-However the `&` character is no longer protected by the opening double-quote, because the _quoted-string_ has been closed by the first _intended_ literal double-quote. The result is that this part of the command is split by the `&` character and _cmd_ trys to call a program named `chips\""`.
+However the `&` character is no longer protected by the opening double-quote, because the _quoted-string_ has been closed by the first _intended_ literal double-quote. The result is that this part of the command is split by the `&` character and _cmd_ trys to call a program named `blue\""`.
 
 The only way to solve this is to [caret-escape](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters) the whole argument.
 
@@ -70,7 +70,7 @@ Since they have no special meaning inside a _quoted-string_ (and we know there a
 * Do nothing if there is whitespace in the argument (because any meta characters will be escaped by the enclosing double-quotes).
 * Enclose the argument in double-quotes if it contains any meta characters.
 
-Note that we do not use caret-escaping in case we come up against its single [limitation](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters#limitations)
+Note that we do not use caret-escaping in case we come up against its single [limitation](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters#limitations).
 
 ### Meta escaping rules
 We can condense the above into the following rules:
