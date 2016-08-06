@@ -5,9 +5,9 @@ From [How Windows parses the command-line](https://github.com/johnstevenson/winb
 
 * The argument is treated as unescaped. 
 * Any double-quotes in an argument are escaped as _literal_ double-quotes.
-* An argument will not be enclosed in quotes unless absolutely necessary.
+* An argument will not be enclosed in double-quotes unless absolutely necessary.
 
-This will avoid inconsistencies when [handling consecutive double-quotes](https://github.com/johnstevenson/winbox-args/wiki/How-Windows-parses-the-command-line#consecutive-double-quotes) and enable each argument to be included in a command-line without it affecting other items. It will also stop the cases where [quotes can break batch scripts](https://github.com/johnstevenson/winbox-args/wiki/How-quotes-can-break-batch-scripts).
+This will avoid inconsistencies when [handling consecutive double-quotes](https://github.com/johnstevenson/winbox-args/wiki/How-Windows-parses-the-command-line#consecutive-double-quotes) and enable each argument to be included in a command-line without it affecting other items. It will also prevent [double-quotes breaking batch scripts](https://github.com/johnstevenson/winbox-args/wiki/How-quotes-can-break-batch-scripts).
 
 ### Outline
 Having defined our convention, the steps to escape an argument are simply:
