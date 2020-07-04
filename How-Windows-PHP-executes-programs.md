@@ -8,4 +8,4 @@ PHP calls one of the [CreateProcess](https://msdn.microsoft.com/en-us/library/wi
 The `/c` option tells _cmd.exe_ to carry out the specified _command_ and then terminate. Note that PHP encloses _command_ in double-quotes, which ensures that its contents will be preserved. See [How cmd.exe extracts a command](https://github.com/johnstevenson/winbox-args/wiki/How-cmd.exe-extracts-a-command).
 
 ## proc_open
-_cmd.exe_ is used by default, as described above, except that it **does not enclose** _command_ in double-quotes. A program can be executed directly by setting the `bypass_shell` option to true.
+_cmd.exe_ is used by default, as described above, except that it **does not enclose** _command_ in double-quotes in versions below PHP 8. A program can be executed directly by setting the `bypass_shell` option to true.
