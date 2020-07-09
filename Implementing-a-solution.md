@@ -24,7 +24,7 @@ function escapeWin($arg)
 {
     $arg = preg_replace('/(\\\\*)"/', '$1$1\\"', $arg);
 
-    $if (strpbrk($arg, " \t") !== false || $arg === '') {
+    if (strpbrk($arg, " \t") !== false || $arg === '') {
         $arg = preg_replace('/(\\\\*)$/', '$1$1', $arg);
         $arg = '"'.$arg.'"';
     }
@@ -116,7 +116,7 @@ function escapeCmdExe($arg)
         $arg = preg_replace('/(\\\\*)"/', '$1$1\\"', $arg);
     }
 
-    $if ($quotes) {
+    if ($quotes) {
         $arg = preg_replace('/(\\\\*)$/', '$1$1', $arg);
         $arg = '"'.$arg.'"';
     }
