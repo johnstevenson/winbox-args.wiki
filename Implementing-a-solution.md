@@ -66,8 +66,8 @@ These are the characters that have not yet been accounted for: `^` `&` `|` `<` `
 
 Since they have no special meaning inside a _quoted-string_ (and we know there are no double-quotes to confuse the _quoted-string_ state) we have two choices:
 
-* Do nothing if there is whitespace in the argument (because any meta characters will be escaped by the enclosing double-quotes).
-* Enclose the argument in double-quotes if it contains any meta characters.
+1. Do nothing if there is whitespace in the argument (because these meta characters will be escaped by the enclosing double-quotes).
+2. Enclose the argument in double-quotes if it contains any of these meta characters.
 
 Note that we do not use caret-escaping in case we come up against its single [limitation](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters#limitations).
 
