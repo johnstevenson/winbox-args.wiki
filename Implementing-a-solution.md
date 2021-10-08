@@ -14,8 +14,8 @@ Having defined our convention, the steps to escape an argument are simply:
 
 1. Replace all `[backslashes] double-quote` with `[2 x backslashes] backslash double-quote`.
 2. If a `space` or `tab` character is found, or the argument is empty:
-  * double up trailing backslashes.
-  * add surrounding double-quotes.
+    1. double up trailing backslashes.
+    2. add surrounding double-quotes.
 
 ### PHP code
 
@@ -43,15 +43,14 @@ From [How cmd.exe parses a command](https://github.com/johnstevenson/winbox-args
 #### Double-quotes
 From the point of view of _cmd_, all double-quotes either start or end a _quoted-string_, regardless of whether they are backslash-escaped. This could have unexpected consequences if there is an odd number of double quotes, or in other situations.
 
-The argument `colors="red & blue"` would be escaped:
+For example, the argument `colors="red & blue"` would be escaped as: 
 
 ```
 "colors=\"red & blue\""
 ```
+However the `&` character is no longer protected by the opening double-quote, because the _quoted-string_ has been closed by the first literal (backslash-escaped) double-quote. The result is that the argument is split by the _&_ character and _cmd_ trys to call a program named `blue\""`.
 
-However the `&` character is no longer protected by the opening double-quote, because the _quoted-string_ has been closed by the first _intended_ literal double-quote. The result is that this part of the command is split by the `&` character and _cmd_ trys to call a program named `blue\""`.
-
-The only way to solve this is to [caret-escape](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters) the whole argument.
+The only way to solve this is to [caret-escape](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters) the whole argument, which in this case would be `^"colors=\^"red ^& blue\^"^"`.
 
 #### Variable expansion
 Environment variable expansion is triggered by the `%...%` and `!...!` syntax, regardless of the _quoted-string_ state. Therefore we need to [caret-escape](https://github.com/johnstevenson/winbox-args/wiki/Caret-escaping-meta-characters) the whole argument.
