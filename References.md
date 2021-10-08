@@ -2,9 +2,9 @@
 Many thanks to the authors of the articles listed below, whose work has been invaluable when researching this subject.
 
 ## Microsoft
-* [Parsing C++ Command-Line Arguments](https://msdn.microsoft.com/en-us/library/windows/desktop/17w5ykft(v=vs.140).aspx)
-* [CommandLineToArgvW function](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776391(v=vs.85).aspx)
-* [What’s up with the strange treatment of quotation marks and backslashes by CommandLineToArgvW](https://blogs.msdn.microsoft.com/oldnewthing/20100917-00/?p=12833)
+* [Parsing C++ Command-Line Arguments](https://docs.microsoft.com/en-us/cpp/cpp/main-function-command-line-args)
+* [CommandLineToArgvW function](https://docs.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw)
+* [What’s up with the strange treatment of quotation marks and backslashes by CommandLineToArgvW](https://devblogs.microsoft.com/oldnewthing/20100917-00/?p=12833)
 * [Everyone quotes command line arguments the wrong way](https://blogs.msdn.microsoft.com/twistylittlepassagesallalike/2011/04/23/everyone-quotes-command-line-arguments-the-wrong-way/)
 * [Runtime argv parsing](https://github.com/johnstevenson/winbox-args/wiki/Runtime-argv-parsing) `parse_cmdline` source code.
 
