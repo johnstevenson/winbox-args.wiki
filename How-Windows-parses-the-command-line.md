@@ -1,7 +1,7 @@
 In Windows the system does not automatically split the command-line into an array of arguments:
 
 * If the program uses the C/C++ runtime there will be an `argv` array and/or an `__argv` global variable. The compiler inserts the code to automatically [create](https://github.com/johnstevenson/winbox-args/wiki/Runtime-argv-parsing) this when the program starts.
-* Otherwise the program must specifically call [CommandLineToArgvW](https://msdn.microsoft.com/en-us/library/windows/desktop/bb776391(v=vs.85).aspx0) with the value returned from [GetCommandLine](https://msdn.microsoft.com/en-us/library/windows/desktop/ms683156(v=vs.85).aspx).
+* Otherwise the program must specifically call [CommandLineToArgvW](https://docs.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-commandlinetoargvw) with the value returned from [GetCommandLine](https://msdn.microsoft.com/en-us/library/windows/desktop/ms683156(v=vs.85).aspx).
 * Alternatively the program may use its own parsing function.
 
 This section describes the C/C++ runtime and _CommandLineToArgvW_ implementations, which are broadly similar.  
